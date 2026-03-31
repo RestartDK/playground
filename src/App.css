@@ -1,0 +1,256 @@
+.app {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── Toolbar ─── */
+
+.toolbar {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.toolbar-title {
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.toolbar-items {
+  display: flex;
+  gap: 4px;
+}
+
+.toolbar-btn {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.toolbar-btn:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.toolbar-btn-danger {
+  color: var(--danger);
+}
+
+.toolbar-btn-danger:hover {
+  border-color: var(--danger);
+  background: rgba(239, 68, 68, 0.1);
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 24px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* ─── Mode Toggle ─── */
+
+.toolbar-mode-toggle {
+  display: flex;
+  gap: 2px;
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+  padding: 2px;
+}
+
+.toolbar-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 28px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.toolbar-mode-btn:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toolbar-mode-btn.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ─── Infinite Canvas ─── */
+
+.infinite-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.infinite-canvas.mode-select {
+  cursor: crosshair;
+}
+
+.infinite-canvas.mode-drag {
+  cursor: grab;
+}
+
+.infinite-canvas.mode-interact {
+  cursor: default;
+}
+
+.infinite-canvas.panning {
+  cursor: grabbing;
+}
+
+.infinite-canvas.marquee-active {
+  cursor: crosshair;
+}
+
+.canvas-grid {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.canvas-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.canvas-marquee {
+  position: fixed;
+  border: 1.5px solid var(--accent);
+  background: rgba(99, 102, 241, 0.08);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.canvas-zoom-indicator {
+  position: fixed;
+  bottom: 16px;
+  left: 16px;
+  padding: 4px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ─── Canvas Nodes ─── */
+
+.canvas-node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: border-color 0.15s;
+}
+
+.canvas-node.mode-select {
+  cursor: pointer;
+}
+
+.canvas-node.mode-drag {
+  cursor: move;
+}
+
+.canvas-node.mode-interact {
+  cursor: default;
+}
+
+.canvas-node.mode-select.selected,
+.canvas-node.mode-drag.selected {
+  border-color: var(--node-selected);
+}
+
+.canvas-node-content {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.canvas-node-content.locked {
+  pointer-events: none;
+}
+
+.canvas-node-content.interactive {
+  pointer-events: auto;
+}
+
+.canvas-node-delete {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--danger);
+  font-size: 16px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background 0.15s;
+}
+
+.canvas-node-delete:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.canvas-node-resize {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  background: var(--node-selected);
+  border-radius: 2px;
+  cursor: nwse-resize;
+  z-index: 10;
+}
